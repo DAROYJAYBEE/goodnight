@@ -1,0 +1,395 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(180deg,#12001f,#2b124c,#4a1d7a,#12001f);
+    position:relative;
+}
+
+/* ===========================
+        STARS
+=========================== */
+
+#stars{
+    position:absolute;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+.star{
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 2.5s infinite ease-in-out;
+}
+
+@keyframes twinkle{
+
+    0%,100%{
+        opacity:.2;
+        transform:scale(.5);
+    }
+
+    50%{
+        opacity:1;
+        transform:scale(1.6);
+    }
+
+}
+
+/* ===========================
+        MOON
+=========================== */
+
+.moon{
+
+    position:absolute;
+
+    top:60px;
+    right:80px;
+
+    width:120px;
+    height:120px;
+
+    border-radius:50%;
+
+    background:#f6eaff;
+
+    box-shadow:
+        0 0 30px #d8b4fe,
+        0 0 60px #c084fc,
+        0 0 100px #9333ea;
+
+    animation:moonFloat 5s ease-in-out infinite;
+
+}
+
+.moon::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:105px;
+    height:105px;
+
+    border-radius:50%;
+
+    background:#2b124c;
+
+    left:28px;
+    top:8px;
+
+}
+
+@keyframes moonFloat{
+
+    50%{
+        transform:translateY(-10px);
+    }
+
+}
+
+/* ===========================
+        CARD
+=========================== */
+
+.card{
+
+    position:relative;
+    z-index:10;
+
+    width:90%;
+    max-width:650px;
+
+    padding:45px;
+
+    border-radius:30px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    text-align:center;
+
+    box-shadow:
+        0 0 30px rgba(168,85,247,.25);
+
+    animation:fadeUp 1.3s ease;
+
+}
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+.moon-icon{
+
+    font-size:55px;
+
+}
+
+.card h1{
+
+    margin:20px 0;
+
+    font-size:2.8rem;
+
+    color:#f8e8ff;
+
+}
+
+.message{
+
+    color:#efe4ff;
+
+    line-height:1.9;
+
+    font-size:1.05rem;
+
+}
+
+/* ===========================
+        BUTTON
+=========================== */
+
+button{
+
+    margin-top:35px;
+
+    padding:15px 35px;
+
+    border:none;
+
+    border-radius:50px;
+
+    background:linear-gradient(45deg,#9333ea,#c084fc);
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+    box-shadow:0 0 20px #a855f7;
+
+}
+
+button:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+        0 0 20px #c084fc,
+        0 0 40px #a855f7;
+
+}
+
+/* ===========================
+    HIDDEN MESSAGE
+=========================== */
+
+#loveMessage{
+
+    display:none;
+
+    margin-top:35px;
+
+    animation:showLove 1s ease;
+
+}
+
+#loveMessage h2{
+
+    color:#f8d8ff;
+
+    font-size:2.3rem;
+
+    margin-bottom:15px;
+
+    text-shadow:
+        0 0 15px #c084fc,
+        0 0 30px #9333ea;
+
+}
+
+#loveMessage p{
+
+    color:#f3e8ff;
+
+    line-height:1.8;
+
+}
+
+@keyframes showLove{
+
+    from{
+
+        opacity:0;
+        transform:scale(.8);
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:scale(1);
+
+    }
+
+}
+
+/* ===========================
+        HEARTS
+=========================== */
+
+#hearts{
+
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+    overflow:hidden;
+
+    pointer-events:none;
+
+}
+
+.heart{
+
+    position:absolute;
+
+    color:#d8b4fe;
+
+    animation:floatHeart linear forwards;
+
+    filter:drop-shadow(0 0 8px #c084fc);
+
+}
+
+@keyframes floatHeart{
+
+    0%{
+
+        transform:
+            translateY(100vh)
+            scale(.4);
+
+        opacity:0;
+
+    }
+
+    20%{
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        transform:
+            translateY(-120px)
+            rotate(360deg)
+            scale(1.2);
+
+        opacity:0;
+
+    }
+
+}
+
+/* ===========================
+        FOOTER
+=========================== */
+
+footer{
+
+    position:absolute;
+
+    bottom:20px;
+
+    width:100%;
+
+    text-align:center;
+
+    color:#d8b4fe;
+
+    font-size:.9rem;
+
+    letter-spacing:1px;
+
+}
+
+/* ===========================
+      RESPONSIVE
+=========================== */
+
+@media(max-width:768px){
+
+    .card{
+
+        padding:30px 25px;
+
+    }
+
+    .card h1{
+
+        font-size:2.1rem;
+
+    }
+
+    .message{
+
+        font-size:.95rem;
+
+    }
+
+    .moon{
+
+        width:90px;
+        height:90px;
+
+        top:35px;
+        right:30px;
+
+    }
+
+    .moon::after{
+
+        width:78px;
+        height:78px;
+
+        left:20px;
+
+    }
+
+}
